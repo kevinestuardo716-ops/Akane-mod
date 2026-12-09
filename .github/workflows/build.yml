@@ -1,5 +1,5 @@
 
-name: Compilar mod 2
+    name: Compilar mod 3
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -17,9 +17,9 @@ jobs:
         run: |
           unzip -q akane_yandere_proyecto_github.zip
           cd akane
-          gradle setupCiWorkspace build --no-daemon
+          echo 'allprojects { repositories { maven { url "https://maven.minecraftforge.net" } } }' >> build.gradle
+          gradle setupCiWorkspace build --no-daemon --refresh-dependencies
       - uses: actions/upload-artifact@v4
         with:
           name: akane_yandere_jar
           path: akane/build/libs/*.jar
-    
