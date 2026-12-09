@@ -21,4 +21,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: akane_yandere_jar
-          path: akane/build/libs/*.jar
+          path: akane/build/libs/*.jar-
+    
